@@ -193,7 +193,7 @@ caption <- glue("{original}{space}{dan_github}
 
 11. **In your own words, what is the difference between `paste0()` and `glue()`? Why did the author use `paste0` to construct `quotes` and `glue` to construct the other text elements?**
 
-    -   Answer here
+    -   Paste outputs as a string whereas glue is can have evaluations within the string making variable interpolation more accesible. Glue also honors string breaks which is pretty cool
 
 ## IV. Build plots
 
@@ -231,11 +231,13 @@ plot_shape <- ggplot(data = df_shape) +
                                  margin = margin(b = 10)),
     legend.position = "none" 
   )
+
+
 ```
 
 12. **Explain the values provided to the `x` aesthetic for both text geoms (`shape` & `total_sightings`).**
 
-    -   Answer here
+    -   The x for the labels of the shape is set to 200, which starts the writing at 200. This didn't make sense at first but if you strip the plot down you see clearly that the highest value being 18000 means that the writing has to be big and start towards the right by 200. Total_sightings-x being used is for the placement of the count of UFO sightings. Its buffered a bit to create a visually pleasing aesthetic away from the edges. 
 
 ### ii. Build `plot_us`
 
@@ -271,11 +273,12 @@ plot_us <-  ggplot(df_us) +
                                  margin = margin(b = 10)),
     legend.position = "none" 
   )
+
 ```
 
 13. **Consider the order of `geom_*()` layers in the the above plot (`plot_us`). Why did the author order the layers in this way?**
 
-    -   Answer here
+    -   The authors first set up the green boxes with varying opacity, then add the state text and the sightings per 10k population. Then with these aesthetics settled they faceted by state. This order allows them to have very generalized aesthetics instead of having to tweak each state individually. 
 
 ### iii. Build `plot_day`
 
@@ -305,15 +308,17 @@ plot_day <- ggplot(data = df_day_hour) +
     plot.background = element_rect(fill = bg, color = bg),
     legend.position = "none"
   )
+
+
 ```
 
 14. **This plot includes one-letter labels for each day of the week. How is ths accomplished when week days are written using their three-letter abbreviations (e.g. `Mon`, `Tue`) in the `df_day_hour` data frame?**
 
-    -   Answer here
+    -   This is accomplished using str_sub which extracts a string at a starting and ending position (here starting at 1 and ending at 1)
 
 15. **What role do the `ylim()` and `xlim()` functions play in shaping a ggplot, and how do they change the visual layout of this particular plot? To better understand their effect, try rerunning the code with each of these lines commented out and observe how the plot’s spacing and composition change.**
 
-    -   Answer here
+    -   These functions set limits to the x and y axes, and in this plot work to have a big donut hole in the center of the plot as well as making the time text tighter to the circle.
 
 ### iv. Build `quote*`s
 
@@ -370,11 +375,13 @@ quote3 <- ggplot() +
   ylim(0, 1) +
   theme_void() +
   coord_cartesian(clip = "off")
+
+
 ```
 
 16. **Why do you think the author chose to convert these text elements (and also in `plot_ufo`, below!) into ggplot objects (you may consider returning to this question after you've worked your way through all of the code)?**
 
-    -   Answer here
+    -   The author made these ggplot objects so that they could be added to the final plot. 
 
 ### v. Build `plot_ufo`
 
@@ -429,7 +436,7 @@ plot_base <- ggplot() +
 
 17. **Why does the author render `plot.caption` using `ggtext::element_markdown()`, rather than `element_text()` (like he does for rendering `plot.title` and `text`)?**
 
-    -   Answer here
+    -   The author adds this as markdown text as to make it italic, which is not possible with element_text
 
 ## V. Assemble & save
 
@@ -460,11 +467,11 @@ ggsave(plot = plot_final,
 
 18. **Explain how `plot_final` is assembled. What do you think is the most challenging aspect of arranging all components into a single plot?**
 
-    -   Answer here
+    -  The author used inset_element to place all of the saved elements (including the ggplot text) to place the elements. This is probably the most tedious part. From experience and from seeing the size of the base, placing each element in the right place would probably take a bunch of trial and error. 
 
 19. **Can you think of one reason the author may have chosen to separate the construction of `plot_base` and `plot_final`?**
 
-    -   Answer here
+    -   I think its like painting, you need the canvas set up before you can place anything on it. It lets patchwork know where to place things relative to a known object. 
 
 ## Answer some final reflective questions
 
@@ -484,16 +491,16 @@ ggsave(plot = plot_final,
 
 21. **Describe two elements of this piece that you find visually-pleasing / easy to understand / intuitive. Why?**
 
-    -   Answer here
+    -   The top two elements for me are the wheel with the different hours and the top 10 shapes. I like these because of the opacity values which make the difference between the low and high values immediately noticable. 
 
 22. **Describe two elements of this piece that you feel could be better presented in a different way. Why?**
 
-    -   Answer here
+    -   I feel like the quotes could be done differently. They feel slightly too big and like they are taking space away from the other visualizations. I also dislike how dark 'changing' is in the top 10 list. I have to squint to see it. 
 
 23. **Describe two new things that you learned by interpreting / annotating this code. These could be packages, functions, or even code organizational approaches that you hadn't previously known about or considered.**
 
-    -   Answer here
+    -   Two approaches I didn't know about but either have already used or will use in the future are: using factor to create opacity value and use inset_element. I already used the opacity value scale, but for point size, for a preliminary visualization for the capstone. Inset_element seems really useful to really control how plots look. 
 
 24. **How, if at all, did you use AI tools to help you interpret this code? Describe your approach to using these tools for this assignment. In what ways was consulting the documentation more (or less) helpful than using AI?**
 
-    -   Answer here
+    -  I didn't really use AI for this, as I feel like the documentation is pretty robust and easy to access in the help menu. I feel like it could be useful to understand why certain methods were used, however for this visualization I didn't find it necessary. 

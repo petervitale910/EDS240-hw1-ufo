@@ -479,15 +479,15 @@ ggsave(plot = plot_final,
 
     a.  **What "perceptual tasks" (from Cleveland & McGill's heirarchy) must the viewer perform to extract information from these visualizations?**
 
-        -   Answer here
+        -   The viewer needs to differentiate the hues in the color to be able to see the magnitude of UFO observations. As well as positions on common scales in relation to the map, bar plot, and week's donut plot. 
 
     b.  **What task(s) do you think the author wanted to enable or message(s) he wanted to convey with these visualizations (see lecture 2.1, slide 16 for examples)? Be sure to note at least one task / message for each of the three data viz.**
 
-        -   Answer here
+        -   The author wanted to compare types, spatial distribution, and temporal distruibutions of UFO sightings. The author was attempting to convey the wide spread and similarities among UFO sightings. 
 
     c.  **Name at least one caveat to the "hierarchy of perceptual tasks" that the author employed to achieve a goal(s) you noted in question b?**
 
-        -   Answer here
+        -   The first caveat, of hue being on the lower end of the heigherarchy, is apparent in the map of the US which showed density of observation by state.
 
 21. **Describe two elements of this piece that you find visually-pleasing / easy to understand / intuitive. Why?**
 

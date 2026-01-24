@@ -195,7 +195,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul></li>
 <li><p><strong>In your own words, explain what the function, <code>font_add_google()</code>, does. What’s the difference between the two arguments, <code>name</code> and <code>family</code>?</strong></p>
 <ul>
-<li>Font add google adds fonts from google fonts (much like the name suggests). The name is the exact font name while the family is the font family. Some of the fonts are encoded naturally in the family such as <code>Obitron</code> and <code>Barlow</code>, wheras the <code>Font Awesome 6 Brands-Regular</code> fonts needed to be manually ported in.</li>
+<li>Font add google adds fonts from google fonts (much like the name suggests). The name is the exact font name (required) while the family is the font family, which will default to the font name if no family is inputted. Some of the fonts are encoded naturally in the family such as <code>Obitron</code> and <code>Barlow</code>, wheras the <code>Font Awesome 6 Brands-Regular</code> fonts needed to be manually ported in.</li>
 </ul></li>
 </ol>
 </section>
@@ -270,7 +270,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul></li>
 <li><p><strong>What does <code>fct_reorder</code> do when it is applied to the <code>shape</code> variable? What would have happened if this step was not performed?</strong></p>
 <ul>
-<li><code>fct_reorder</code> reorders shape as a factor where the levels (.x) are the total amount of sightings. Essentially is ordering the UFO shapes by the amount of sightings there were/</li>
+<li><code>fct_reorder</code> reorders shape as a factor where the levels (.x) are the total amount of sightings. Essentially it is ordering the UFO shapes by the amount of sightings there were, instead of the default which would be alphabetical.</li>
 </ul></li>
 <li><p><strong>What is the purpose of rescaling <code>opacity_val</code>? And why rescale from 0.3 to 1?</strong></p>
 <ul>
@@ -406,7 +406,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol start="13" type="1">
 <li><p><strong>Consider the order of <code>geom_*()</code> layers in the the above plot (<code>plot_us</code>). Why did the author order the layers in this way?</strong></p>
 <ul>
-<li>The authors first set up the green boxes with varying opacity, then add the state text and the sightings per 10k population. Then with these aesthetics settled they faceted by state. This order allows them to have very generalized aesthetics instead of having to tweak each state individually.</li>
+<li>The authors first set up the green boxes with varying opacity, then add the state text and the sightings per 10k population. The order is nessecary as you want to plot things in the reverse order of what you want to see so that there are no overlapping <code>geoms</code>. Then with these aesthetics settled, they faceted by state. This order allows them to have very generalized aesthetics instead of having to tweak each state individually.</li>
 </ul></li>
 </ol>
 </section>
@@ -548,14 +548,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>                                            <span class="at">hjust =</span> <span class="fl">0.5</span>,</span>
 <span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>                                            <span class="at">margin =</span> <span class="fu">margin</span>(<span class="at">t =</span> <span class="dv">20</span>)),</span>
 <span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>    <span class="at">plot.margin =</span> <span class="fu">margin</span>(<span class="at">b =</span> <span class="dv">20</span>, <span class="at">t =</span> <span class="dv">50</span>, <span class="at">r =</span> <span class="dv">50</span>, <span class="at">l =</span> <span class="dv">50</span>)</span>
-<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>plot_base</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <ol start="17" type="1">
 <li><p><strong>Why does the author render <code>plot.caption</code> using <code>ggtext::element_markdown()</code>, rather than <code>element_text()</code> (like he does for rendering <code>plot.title</code> and <code>text</code>)?</strong></p>
 <ul>
-<li>Answer here</li>
+<li>The author adds this as markdown text as to make it italic, which is not possible with element_text</li>
 </ul></li>
 </ol>
 </section>
@@ -586,11 +584,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol start="18" type="1">
 <li><p><strong>Explain how <code>plot_final</code> is assembled. What do you think is the most challenging aspect of arranging all components into a single plot?</strong></p>
 <ul>
-<li>Answer here</li>
+<li>The author used inset_element to place all of the saved elements (including the ggplot text) to place the elements. This is probably the most tedious part. From experience and from seeing the size of the base, placing each element in the right place would probably take a bunch of trial and error.</li>
 </ul></li>
 <li><p><strong>Can you think of one reason the author may have chosen to separate the construction of <code>plot_base</code> and <code>plot_final</code>?</strong></p>
 <ul>
-<li>Answer here</li>
+<li>I think its like painting, you need the canvas set up before you can place anything on it. It lets patchwork know where to place things relative to a known object.</li>
 </ul></li>
 </ol>
 </section>
@@ -601,32 +599,32 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <ol type="a">
 <li><p><strong>What “perceptual tasks” (from Cleveland &amp; McGill’s heirarchy) must the viewer perform to extract information from these visualizations?</strong></p>
 <ul>
-<li>Answer here</li>
+<li>The viewer needs to differentiate the hues in the color to be able to see the magnitude of UFO observations. As well as positions on common scales in relation to the map, bar plot, and week’s donut plot.</li>
 </ul></li>
 <li><p><strong>What task(s) do you think the author wanted to enable or message(s) he wanted to convey with these visualizations (see lecture 2.1, slide 16 for examples)? Be sure to note at least one task / message for each of the three data viz.</strong></p>
 <ul>
-<li>Answer here</li>
+<li>The author wanted to compare types, spatial distribution, and temporal distruibutions of UFO sightings. The author was attempting to convey the wide spread and similarities among UFO sightings.</li>
 </ul></li>
 <li><p><strong>Name at least one caveat to the “hierarchy of perceptual tasks” that the author employed to achieve a goal(s) you noted in question b?</strong></p>
 <ul>
-<li>Answer here</li>
+<li>The first caveat, of hue being on the lower end of the heigherarchy, is apparent in the map of the US which showed density of observation by state.</li>
 </ul></li>
 </ol></li>
 <li><p><strong>Describe two elements of this piece that you find visually-pleasing / easy to understand / intuitive. Why?</strong></p>
 <ul>
-<li>Answer here</li>
+<li>The top two elements for me are the wheel with the different hours and the top 10 shapes. I like these because of the opacity values which make the difference between the low and high values immediately noticable.</li>
 </ul></li>
 <li><p><strong>Describe two elements of this piece that you feel could be better presented in a different way. Why?</strong></p>
 <ul>
-<li>Answer here</li>
+<li>I feel like the quotes could be done differently. They feel slightly too big and like they are taking space away from the other visualizations. I also dislike how dark ‘changing’ is in the top 10 list. I have to squint to see it.</li>
 </ul></li>
 <li><p><strong>Describe two new things that you learned by interpreting / annotating this code. These could be packages, functions, or even code organizational approaches that you hadn’t previously known about or considered.</strong></p>
 <ul>
-<li>Answer here</li>
+<li>Two approaches I didn’t know about but either have already used or will use in the future are: using factor to create opacity value and use inset_element. I already used the opacity value scale, but for point size, for a preliminary visualization for the capstone. Inset_element seems really useful to really control how plots look.</li>
 </ul></li>
 <li><p><strong>How, if at all, did you use AI tools to help you interpret this code? Describe your approach to using these tools for this assignment. In what ways was consulting the documentation more (or less) helpful than using AI?</strong></p>
 <ul>
-<li>Answer here</li>
+<li>I didn’t really use AI for this, as I feel like the documentation is pretty robust and easy to access in the help menu. I feel like it could be useful to understand why certain methods were used, however for this visualization I didn’t find it necessary.</li>
 </ul></li>
 </ol>
 </section>

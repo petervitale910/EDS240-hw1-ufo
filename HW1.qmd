@@ -57,7 +57,7 @@ showtext::showtext_auto(enable = TRUE)
 
 2.  **In your own words, explain what the function, `font_add_google()`, does. What's the difference between the two arguments, `name` and `family`?**
 
-    -   Font add google adds fonts from google fonts (much like the name suggests). The name is the exact font name while the family is the font family. Some of the fonts are encoded naturally in the family such as `Obitron` and `Barlow`, wheras the `Font Awesome 6 Brands-Regular` fonts needed to be manually ported in. 
+    -   Font add google adds fonts from google fonts (much like the name suggests). The name is the exact font name (required) while the family is the font family, which will default to the font name if no family is inputted. Some of the fonts are encoded naturally in the family such as `Obitron` and `Barlow`, wheras the `Font Awesome 6 Brands-Regular` fonts needed to be manually ported in. 
 
 ## II. Data wrangling
 
@@ -135,7 +135,7 @@ df_shape <- ufo_sightings |>
 
 7.  **What does `fct_reorder` do when it is applied to the `shape` variable? What would have happened if this step was not performed?**
 
-    -   `fct_reorder` reorders shape as a factor where the levels (.x) are the total amount of sightings. Essentially is ordering the UFO shapes by the amount of sightings there were/ 
+    -   `fct_reorder` reorders shape as a factor where the levels (.x) are the total amount of sightings. Essentially it is ordering the UFO shapes by the amount of sightings there were, instead of the default which would be alphabetical. 
 
 8.  **What is the purpose of rescaling `opacity_val`? And why rescale from 0.3 to 1?**
 
@@ -278,7 +278,7 @@ plot_us <-  ggplot(df_us) +
 
 13. **Consider the order of `geom_*()` layers in the the above plot (`plot_us`). Why did the author order the layers in this way?**
 
-    -   The authors first set up the green boxes with varying opacity, then add the state text and the sightings per 10k population. Then with these aesthetics settled they faceted by state. This order allows them to have very generalized aesthetics instead of having to tweak each state individually. 
+    -   The authors first set up the green boxes with varying opacity, then add the state text and the sightings per 10k population. The order is nessecary as you want to plot things in the reverse order of what you want to see so that there are no overlapping `geoms`.  Then with these aesthetics settled, they faceted by state. This order allows them to have very generalized aesthetics instead of having to tweak each state individually. 
 
 ### iii. Build `plot_day`
 
